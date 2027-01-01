@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendrier — Mes souhaits</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="calendarPage">
+    <header>
+      <div>
+        <h1>Mes souhaits 2027</h1>
+        <p class="subtitle">Choisis un mois pour ajouter ton cadeau</p>
+      </div>
+      <button class="btn btn-secondary" style="width:auto; padding:10px 18px;" id="logoutBtn">Se déconnecter</button>
+    </header>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- Modale souhait -->
+  <div class="modal" id="wishModal">
+    <div class="modal-content">
+      <h2 id="monthTitle">Janvier</h2>
+      <p>Qu'aimerais-tu recevoir comme cadeau ce mois-ci ?</p>
+      <textarea id="wishInput" placeholder="Écris ton souhait..."></textarea>
+      <div class="row">
+        <button class="btn" id="saveWishBtn">Enregistrer</button>
+        <button class="btn btn-secondary" id="cancelWishBtn">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="media.js"></script>
+</body>
+</html>
