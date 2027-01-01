@@ -1,0 +1,200 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #f4f6fb 100%);
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ---------- Accueil ---------- */
+.auth-container {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.auth-container h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e5ee;
+  background: #fff;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.auth-container input:focus {
+  outline: none;
+  border-color: #4a6cf7;
+  box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.12);
+}
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4a6cf7, #6c8cff);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(74, 108, 247, 0.25);
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(74, 108, 247, 0.35); }
+.btn:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: #fff;
+  color: #4a6cf7;
+  border: 1px solid #d7ddf0;
+  box-shadow: none;
+  margin-top: 12px;
+}
+
+/* ---------- Calendrier ---------- */
+#calendarPage {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+#calendarPage header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+#calendarPage h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+#calendarPage .subtitle { color: #8a90a2; font-size: 14px; margin-top: 4px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 22px;
+}
+
+.month-card {
+  position: relative;
+  height: 170px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff, #eef1fa);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255,255,255,0.7);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+}
+
+.month-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.1);
+}
+
+.month-card .month-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #1a1a1a;
+}
+
+.month-card .month-status {
+  font-size: 12px;
+  color: #8a90a2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.month-card.filled {
+  background: linear-gradient(145deg, #f0f4ff, #dfe7ff);
+  border-color: #b9c6f8;
+}
+
+.month-card.filled .month-status { color: #4a6cf7; }
+
+.month-card .wish-preview {
+  font-size: 13px;
+  color: #4a4f5e;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- Modale ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.4);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.modal.open { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+  background: #fff;
+  border-radius: 24px;
+  padding: 30px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+  transform: translateY(12px);
+  transition: transform 0.25s ease;
+}
+.modal.open .modal-content { transform: translateY(0); }
+
+.modal-content h2 { font-size: 20px; margin-bottom: 10px; }
+.modal-content p { font-size: 14px; color: #6a7086; margin-bottom: 18px; }
+
+.modal-content textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e5ee;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 16px;
+}
+.modal-content textarea:focus {
+  outline: none;
+  border-color: #4a6cf7;
+  box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.12);
+}
+
+.modal-content .row { display: flex; gap: 10px; }
+.modal-content .row .btn { width: 50%; }
