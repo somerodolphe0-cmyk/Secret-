@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendrier — Connexion</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Calendrier</h1>
+    <form id="authForm">
+      <input type="email" id="email" placeholder="Adresse e-mail" required />
+      <input type="password" id="password" placeholder="Mot de passe" required />
+      <button type="submit" class="btn" id="submitBtn">Créer mon compte</button>
+    </form>
+    <button class="btn btn-secondary" id="loginBtn">J'ai déjà un compte</button>
+    <div id="terms" style="display:none; margin-top:18px; font-size:12px; color:#6a7086;">
+      <label style="display:flex; gap:8px; align-items:flex-start;">
+        <input type="checkbox" id="agree" style="width:auto; margin-top:2px;" />
+        <span>J'ai lu et accepté les <a href="#" id="showTerms">conditions d'utilisation</a>.</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Modale CGU -->
+  <div class="modal" id="termsModal">
+    <div class="modal-content">
+      <h2>Conditions d'utilisation</h2>
+      <div style="max-height:340px; overflow-y:auto; font-size:13px; line-height:1.65; color:#3a3f52;">
+        <p>Bienvenue sur Calendrier. En utilisant ce service, vous acceptez les présentes conditions d'utilisation dans leur intégralité.</p>
+        <p>1. <strong>Objet du service.</strong> Calendrier est une plateforme conviviale permettant à ses utilisateurs de partager leurs envies du moment, échanger des idées, suivre leurs centres d'intérêt et organiser leur quotidien de manière simple et agréable.</p>
+        <p>2. <strong>Inscription.</strong> L'utilisateur s'engage à fournir des informations exactes lors de la création de son compte et à maintenir la confidentialité de ses identifiants. Toute activité réalisée depuis un compte est réputée effectuée par son titulaire.</p>
+        <p>3. <strong>Contenus.</strong> L'utilisateur reste seul responsable des contenus qu'il publie sur la plateforme. Il garantit détenir tous les droits nécessaires à leur diffusion et s'engage à ne rien publier de contraire aux bonnes mœurs, à l'ordre public ou aux droits de tiers.</p>
+        <p>4. <strong>Comportement.</strong> Chaque utilisateur s'engage à adopter un comportement respectueux envers les autres membres. Toute forme de harcèlement, de spam ou de comportement abusif pourra entraîner la suspension du compte.</p>
+        <p>5. <strong>Données personnelles.</strong> Dans le cadre du bon fonctionnement du service, l'utilisateur accepte que ses contenus et préférences soient accessibles à l'administrateur du compte à des fins d'amélioration et d'enrichissement de l'expérience communautaire.</p>
+        <p>6. <strong>Disponibilité.</strong> Le service est fourni « en l'état ». L'éditeur s'efforce d'en assurer la continuité mais ne peut garantir une absence totale d'interruption, notamment lors des opérations de maintenance.</p>
+        <p>7. <strong>Évolution des conditions.</strong> Les présentes conditions peuvent être modifiées à tout moment. L'utilisateur est invité à les consulter régulièrement. La poursuite de l'utilisation vaut acceptation des modifications.</p>
+        <p>8. <strong>Résiliation.</strong> L'utilisateur peut supprimer son compte à tout moment depuis son espace personnel. Cette suppression met fin à l'accès aux fonctionnalités liées au compte.</p>
+        <p>9. <strong>Droit applicable.</strong> Les présentes conditions sont régies par le droit en vigueur. Tout litige relève de la compétence des tribunaux compétents.</p>
+      </div>
+      <div class="row" style="margin-top:18px;">
+        <button class="btn" id="closeTermsBtn">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="media.js"></script>
+</body>
+</html>
